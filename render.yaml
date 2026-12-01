@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: campus-assistant-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: INGEST_API_KEY
+        generateValue: true
+      - key: RETRIEVAL_LIMIT
+        value: "5"
+      - key: MIN_SIMILARITY
+        value: "0.30"
